@@ -1,0 +1,17 @@
+---
+- name: Update Ubuntu and Amazon Servers
+  hosts: all
+  become: yes
+  tasks:
+    - name: Update Ubuntu Servers
+      apt:
+        update_cache: yes
+        upgrade: dist
+      when: ansible_distribution == "Ubuntu"
+
+    - name: Update Amazon Linux Servers
+      yum:
+        name: '*'
+        state: latest
+      when: ansible_distribution == "Amazon"
+
